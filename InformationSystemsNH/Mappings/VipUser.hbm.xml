@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2"
+                   assembly="InformationSystemsNH"
+                   namespace="InformationSystemsNH.Entities">
+	<class name="VipUser" table="vip_users">
+		<id name="user_id">
+			<generator class="foreign">
+				<param name="property">user</param>
+			</generator>
+		</id>
+		<property name="vip_card_number"/>
+		<property name="discount_percent"/>
+
+		<!-- Один-к-одному с User -->
+		<one-to-one name="user" class="User" constrained="true"/>
+	</class>
+</hibernate-mapping>

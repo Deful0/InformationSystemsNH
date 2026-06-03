@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2"
+                   assembly="InformationSystemsNH"
+                   namespace="InformationSystemsNH.Entities">
+	<class name="Rent" table="rents">
+		<id name="rent_id">
+			<generator class="identity"/>
+		</id>
+		<property name="rent_date"/>
+		<property name="return_date"/>
+
+		<!-- Многие-к-одному с User -->
+		<many-to-one name="user" column="user_id" not-null="true"/>
+
+		<!-- Многие-к-одному с Book -->
+		<many-to-one name="book" column="book_id" not-null="true"/>
+
+		<!-- Многие-к-одному с Worker -->
+		<many-to-one name="worker" column="worker_id" not-null="true"/>
+	</class>
+</hibernate-mapping>

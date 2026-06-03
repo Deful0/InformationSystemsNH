@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<hibernate-mapping xmlns="urn:nhibernate-mapping-2.2"
+                   assembly="InformationSystemsNH"
+                   namespace="InformationSystemsNH.Entities">
+	<class name="Book" table="books">
+		<id name="book_id">
+			<generator class="native"/>
+		</id>
+		<property name="book_name"/>
+		<property name="book_isbn"/>
+		<property name="book_year"/>
+		<property name="book_available"/>
+
+		<!-- Один-ко-многим с Rent -->
+		<bag name="rents" cascade="all-delete-orphan" inverse="true">
+			<key column="book_id"/>
+			<one-to-many class="Rent"/>
+		</bag>
+
+		<!-- Многие-ко-многим с Author -->
+		<bag name="authors" table="book_authors" cascade="all-delete-orphan">
+			<key column="book_id"/>
+			<many-to-many class="Author" column="author_id"/>
+		</bag>
+	</class>
+</hibernate-mapping>
